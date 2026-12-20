@@ -1,0 +1,33 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.morningworkout.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.morningworkout.app'
+        minSdk 21
+        targetSdk 34
+        versionCode((project.findProperty('versionCode') ?: '1') as Integer)
+        versionName "1.${project.findProperty('versionCode') ?: '0'}"
+    }
+    signingConfigs {
+        // Fixed key committed to the repo so every build can update the previous install.
+        // Fine for direct download; use a private key for Google Play.
+        shared {
+            storeFile file('app.keystore')
+            storePassword 'morningworkout'
+            keyAlias 'app'
+            keyPassword 'morningworkout'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.shared
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

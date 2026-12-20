@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تمارين صباحية 10 دقائق</title>
+<meta name="claude:search" content="تطبيق تمارين صباحية لمدة عشر دقائق بستة تمارين منزلية بدون معدات، بشكل ألعاب الجوال: خلفية بنفسجية وبطاقات ملونة لامعة وشريط أزرار سفلي. فيه شخص متحرك يؤدي كل تمرين، ومؤقت يتنقل تلقائيًا، وعدّاد تكرارات، وتوجيه صوتي. A 10-minute morning workout timer styled like a casual mobile game.">
+<link href="fonts.css" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#ffc93c;--ink:#fff;--mut:#e7d2f2;--card:#6a3fae;--card2:#4f2b8c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:15.5px/1.55 'Baloo Bhaijaan 2',Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;
+ background:radial-gradient(120% 70% at 50% 35%,#97347f 0%,#6b1f63 45%,#3e0f3c 100%) fixed;padding-bottom:96px}
+h1,h2,.lz{font-family:'Baloo Bhaijaan 2',sans-serif;font-weight:800;margin:0;line-height:1.2}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 12px}
+/* top bar */
+.top{display:flex;align-items:center;gap:8px;padding:12px 16px 10px}
+.lvl{position:relative;width:52px;height:52px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3,#0000 60%),linear-gradient(#a259c9,#5a1f78);border:3px solid var(--gold);display:grid;place-items:center;font:800 22px 'Baloo Bhaijaan 2',sans-serif;box-shadow:0 3px 0 #2c0a2a}
+.lvl small{position:absolute;bottom:-8px;background:#3a0f3a;border:2px solid var(--gold);border-radius:99px;padding:0 6px;font:800 11px/1.5 'Baloo Bhaijaan 2',sans-serif;white-space:nowrap}
+.pills{flex:0 1 460px;display:flex;gap:6px;margin-inline-end:auto}
+.pill{flex:1;display:flex;align-items:center;gap:4px;background:#2e0b2dcc;border-radius:99px;padding:3px 10px 3px 4px;min-height:32px}
+.ic{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center}
+.ic svg{width:14px;height:14px;fill:#fff}
+.pill strong{flex:1;text-align:center;font:800 17px 'Baloo Bhaijaan 2',sans-serif;direction:ltr}
+.gear{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:#2e0b2dcc}
+.gear svg{width:22px;height:22px;fill:#fff}
+.gear[aria-pressed=false] svg{opacity:.4}
+/* layout */
+main.app{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px}
+@media(max-width:760px){main.app{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;display:flex;align-items:flex-end;border-radius:22px;overflow:hidden;border:3px solid var(--gold);
+ background:linear-gradient(#fbf3ff,#ead9fb);box-shadow:0 5px 0 #b07a12,0 10px 20px #0005}
+.stage svg{display:block;overflow:visible;width:100%;height:auto;max-height:calc(100vh - 260px)}
+@media(max-width:760px){.stage svg{max-height:34vh}}
+.cue{position:absolute;top:8px;inset-inline-start:8px;background:linear-gradient(#ff9a4d,#ec6a2a);box-shadow:0 3px 0 #a8431a;color:#fff;font-weight:800;padding:5px 14px;border-radius:99px;font-size:18px}
+.overlay{position:absolute;inset:0;display:none;place-items:center;text-align:center;background:#3e0f3cd9}
+.overlay.on{display:grid}
+.overlay b{font:800 clamp(64px,14vw,110px)/1 'Baloo Bhaijaan 2',sans-serif;color:var(--gold);text-shadow:0 4px 0 #a2660a}
+.overlay h2{font-size:28px}
+.side{display:flex;flex-direction:column;gap:12px}
+.info{border-radius:20px;padding:12px 14px;background:linear-gradient(#7d55c7,#5b3aa6);box-shadow:0 5px 0 #3b2275;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
+.kick{color:var(--gold);font-weight:800;font-size:13px}
+.info h2{font-size:23px}
+.desc{display:none}
+.tempo{grid-column:1/-1;margin:6px 0 0;background:#2e0b2d66;border-radius:12px;padding:6px 10px;font-size:15px;color:#fff}
+.big{grid-row:1/3;grid-column:2;font:800 44px/1 'Baloo Bhaijaan 2',sans-serif;direction:ltr;color:var(--gold);text-shadow:0 3px 0 #8a4f00;font-variant-numeric:tabular-nums}
+.bar{grid-column:1/-1;margin-top:8px;height:12px;background:#2e0b2d;border-radius:99px;overflow:hidden;border:2px solid #2e0b2d}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(#9cf06a,#4fb52a)}
+.segs{display:none}
+/* tiles */
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.list button{position:relative;border-radius:18px;padding:8px 6px 8px;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;
+ background:linear-gradient(var(--c1),var(--c2));box-shadow:0 5px 0 var(--c3);transition:transform .1s}
+.list button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--c3)}
+.list .n{font:800 34px/1 'Baloo Bhaijaan 2',sans-serif;color:#fff;text-shadow:0 3px 0 var(--c3),0 0 1px #0006}
+.list .t{font-weight:800;font-size:13.5px;line-height:1.25}
+.list .m{font-size:12px;opacity:.9}
+.list button.on{outline:3px solid var(--gold);outline-offset:2px}
+.list button.done::after{content:"";position:absolute;top:6px;inset-inline-end:6px;width:18px;height:18px;border-radius:50%;background:#4fb52a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16 4.5 11.5 3 13l6 6L21 7l-1.5-1.5z' fill='%23fff'/%3E%3C/svg%3E") center/14px no-repeat;border:2px solid #fff}
+.reps{position:absolute;top:-8px;inset-inline-start:-6px;background:#e8323a;border:2px solid #fff;border-radius:99px;font:800 13px/1.4 'Baloo Bhaijaan 2',sans-serif;padding:0 7px;display:none}
+.on .reps{display:block}
+/* tips */
+details{margin-top:12px;border-radius:16px;background:#2e0b2d99;padding:2px 14px}
+summary{cursor:pointer;font:800 17px 'Baloo Bhaijaan 2',sans-serif;min-height:40px;display:flex;align-items:center;color:var(--gold)}
+details ul{margin:0 0 10px;padding-inline-start:18px}
+.note{color:var(--mut);font-size:13.5px;margin:0 0 10px}
+.opt{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;margin-bottom:8px}
+.opt input{width:22px;height:22px;accent-color:#ffb238}
+.pill .ic.fl{background:linear-gradient(#ffb238,#e8452c)}
+/* next-up card */
+.nextup{position:absolute;bottom:10px;inset-inline-end:10px;background:#3e0f3ce6;border:2px solid var(--gold);border-radius:14px;padding:6px 12px;font-weight:800;font-size:15px;display:none}
+.nextup.on{display:block}
+.nextup b{color:var(--gold);font:800 22px/1 'Baloo Bhaijaan 2',sans-serif;margin-inline-start:6px}
+.stars{display:flex;gap:6px;justify-content:center;margin:6px 0}
+.stars svg{width:46px;height:46px}
+.overlay p{margin:4px 0;font-size:17px}
+/* focus mode while exercising */
+body.go .list,body.go details,body.go .tempo{display:none}
+body.go main.app{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+body.go .stage svg{max-height:calc(100vh - 230px)}
+body.go .big{font-size:84px}
+body.go .info{grid-template-columns:1fr}
+body.go .big{grid-row:auto;grid-column:1;text-align:center;margin-top:6px}
+@media(max-width:760px){body.go main.app{grid-template-columns:minmax(0,1fr)}body.go .stage svg{max-height:50vh}body.go .big{font-size:72px}}
+/* bottom bar */
+nav.bar2{position:fixed;inset:auto 0 0;z-index:5;background:linear-gradient(#5a1d5a,#3a0d39);border-top:2px solid #8a3a86;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav.bar2 .wrap{display:flex;align-items:flex-end;justify-content:space-around;gap:4px}
+nav.bar2 button{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12.5px;font-weight:700;color:var(--mut);min-width:56px;min-height:52px;justify-content:center}
+nav.bar2 svg{width:26px;height:26px;fill:var(--gold)}
+#play{margin-top:-30px;width:96px;height:80px;border-radius:24px 24px 18px 18px;background:linear-gradient(#ffb238,#f0771c);box-shadow:0 5px 0 #a3470b,0 0 0 4px #5a1d5a;color:#fff;font:800 16px 'Baloo Bhaijaan 2',sans-serif}
+#play svg{fill:#fff;width:34px;height:34px}
+@media(prefers-reduced-motion:reduce){.list button{transition:none}}
+
+/* ===== gloss & relief ===== */
+body{background:
+ radial-gradient(2px 2px at 12% 22%,#fff9,#0000),radial-gradient(2px 2px at 82% 14%,#fff8,#0000),radial-gradient(1.5px 1.5px at 66% 48%,#fff7,#0000),radial-gradient(2px 2px at 28% 72%,#fff6,#0000),radial-gradient(1.5px 1.5px at 90% 80%,#fff7,#0000),
+ radial-gradient(90% 60% at 50% 30%,#c13ea0 0%,#7d1f78 45%,#3a0b3d 100%) fixed}
+.pill{background:linear-gradient(#1f0620,#3d0d3d);box-shadow:inset 0 2px 4px #000a,0 1px 0 #ffffff26}
+.pill strong{text-shadow:0 2px 0 #0008}
+.ic,.gear,.lvl{box-shadow:0 3px 0 #0007,inset 0 -3px 0 #0003,0 0 0 2px #fff}
+.ic{background-image:linear-gradient(180deg,#ffffff8c 0%,#ffffff26 45%,#fff0 52%)}
+.ic svg{filter:drop-shadow(0 1px 0 #0006)}
+.gear{background:linear-gradient(180deg,#ffffff8c 0%,#ffffff26 45%,#fff0 52%),linear-gradient(#a24ac2,#5b1f7a)}
+.lvl{background:linear-gradient(180deg,#ffffff8c 0%,#ffffff26 45%,#fff0 52%),linear-gradient(#c56ff0,#6a2496);text-shadow:0 2px 0 #0008;border-color:#ffd54a}
+.stage{border:4px solid #ffd54a;box-shadow:0 6px 0 #b8740c,0 14px 30px #0008,0 0 30px #ffcc4033}
+.stage::after{content:"";position:absolute;inset:0 0 auto;height:40%;background:linear-gradient(#ffffff66,#fff0);pointer-events:none}
+.cue{z-index:2;background:linear-gradient(180deg,#ffffff8c 0%,#ffffff26 45%,#fff0 52%),linear-gradient(#ffa45a,#f05a1e);box-shadow:0 4px 0 #a23d12,0 6px 12px #0005;text-shadow:0 2px 0 #0004;border:2px solid #fff7}
+.info{background:linear-gradient(180deg,#ffffff40 0%,#ffffff14 40%,#fff0 50%),linear-gradient(#9b6cf5,#6a3fd0 60%,#5530b0);box-shadow:0 6px 0 #33197a,0 10px 22px #0007;border:2px solid #ffffff40}
+.big{background:linear-gradient(#fff6b0,#ffd23f 45%,#ff9f1a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 0 #8a3f00) drop-shadow(0 6px 8px #0006)}
+.kick{color:#ffe27a;font-size:14px;text-shadow:0 1px 0 #0006}
+.info h2{text-shadow:0 2px 0 #0006}
+.bar{background:#24062a;box-shadow:inset 0 2px 4px #000c}
+.bar i{background:linear-gradient(180deg,#ffffff8c 0%,#ffffff26 45%,#fff0 52%),linear-gradient(#b6ff6a,#3fbf1f)}
+.list button{background:linear-gradient(180deg,#ffffff8c 0%,#ffffff26 45%,#fff0 52%),linear-gradient(var(--c1),var(--c2));box-shadow:0 6px 0 var(--c3),0 10px 16px #0006;border:2px solid #ffffff59}
+.list button:active{box-shadow:0 2px 0 var(--c3),0 4px 8px #0006}
+.list .n{font-size:38px;text-shadow:0 3px 0 var(--c3),0 5px 6px #0005}
+.list .t{text-shadow:0 1px 0 #0006}
+.list button.on{outline:4px solid #ffd54a;box-shadow:0 6px 0 var(--c3),0 0 22px #ffd54a99}
+nav.bar2{background:linear-gradient(#6d1f6c,#360a36);border-top:2px solid #c25bbd;box-shadow:0 -6px 18px #0006}
+nav.bar2 button{color:#fff;text-shadow:0 1px 0 #0008}
+nav.bar2 button:not(#play) svg{width:40px;height:40px;padding:8px;border-radius:13px;fill:#fff;border:2px solid #ffffff66;box-shadow:0 4px 0 var(--d),0 6px 10px #0006;background:linear-gradient(180deg,#ffffff8c 0%,#ffffff26 45%,#fff0 52%),linear-gradient(var(--a),var(--b))}
+#reset{--a:#46c8f5;--b:#1d82d6;--d:#0f4f8a}#prev,#next{--a:#b47bff;--b:#7240dc;--d:#3f1f8a}#tipsb{--a:#7ee05a;--b:#2fa62a;--d:#196b14}
+#play{background:linear-gradient(180deg,#ffffff8c 0%,#ffffff26 45%,#fff0 52%),linear-gradient(#ffc45a,#ff7a1a 60%,#f0560c);box-shadow:0 6px 0 #9e3a06,0 0 0 4px #6d1f6c,0 0 0 6px #ffd54a,0 10px 22px #000a;text-shadow:0 2px 0 #0006}
+#play svg{filter:drop-shadow(0 2px 0 #0006)}
+.overlay{z-index:3;background:radial-gradient(#5a1560e6,#2a0630f0)}
+.overlay b{background:linear-gradient(#fff6b0,#ffd23f 45%,#ff9f1a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 0 #8a3f00)}
+.nextup{z-index:2;background:linear-gradient(180deg,#ffffff8c 0%,#ffffff26 45%,#fff0 52%),linear-gradient(#7d2a86,#4a0f50);box-shadow:0 4px 0 #2a0630,0 8px 14px #0006}
+details{background:linear-gradient(#2a0730cc,#1c0420cc);border:2px solid #ffffff1f}
+
+/* ===== tidy layout ===== */
+.stage{flex-direction:column;align-items:stretch}
+.cue{position:static;align-self:center;margin:10px 10px 0;text-align:center;z-index:2}
+#fig{filter:drop-shadow(0 0 1.2px #2a0630) drop-shadow(0 0 .6px #2a0630) drop-shadow(0 4px 3px #0003)}
+.pills{min-width:0}
+.pill{padding:3px 8px 3px 3px;gap:2px}
+.pill strong{white-space:nowrap;font-size:16px}
+@media(max-width:760px){.stage svg{max-height:42vh}body.go .stage svg{max-height:56vh}}
+@media(max-width:440px){
+ .top{gap:5px;padding:10px 8px 8px;padding-inline-start:12px}
+ .lvl{width:44px;height:44px;font-size:19px}
+ .gear{width:36px;height:36px}
+ .pills{gap:4px}
+ .ic{width:20px;height:20px}.ic svg{width:12px;height:12px}
+ .pill{min-height:30px}.pill strong{font-size:14px}
+ .wrap{padding-inline:8px}
+ .cue{font-size:16px;padding:4px 12px}
+ .info{grid-template-columns:1fr;text-align:start}
+ .info h2{font-size:20px}
+ .big{grid-row:auto;grid-column:1;text-align:center;font-size:48px;margin-top:4px}
+ .tempo{font-size:14px}
+ .list{gap:8px}
+ .list button{min-height:76px;padding:6px 4px}
+ .list .n{font-size:30px}
+ .list .t{font-size:12.5px}
+ nav.bar2 button{min-width:44px;font-size:12px}
+ nav.bar2 button:not(#play) svg{width:36px;height:36px;padding:7px}
+ #play{width:78px;height:70px}
+}
+/* figure */
+#fig line{stroke-linecap:round}
+.sh{stroke:#ef7a49}.sh.b{stroke:#c95d33}
+.sk{stroke:#f0bf98}.sk.b{stroke:#d9a27b}
+.pn{stroke:#4a3a9a}.pn.b{stroke:#33287a}
+.ft{stroke:#2fa6c8}.ft.b{stroke:#23809b}
+.front .sh.b{stroke:#ef7a49}.front .sk.b{stroke:#f0bf98}.front .pn.b{stroke:#4a3a9a}.front .ft.b{stroke:#2fa6c8}
+.hand{fill:#f0bf98}.hand.b{fill:#d9a27b}.front .hand.b{fill:#f0bf98}
+.floor{fill:#d8c2f0}
+.wood{fill:#a2714a}.cush{fill:#e8574a}
+.wall{fill:#cdb6e8}
+</style>
+</head>
+<body>
+<div class="wrap top">
+  <div class="lvl" id="lvl" aria-label="رقم التمرين">1<small>من 6</small></div>
+  <div class="pills">
+    <div class="pill"><span class="ic" style="background:#2fa6c8"><svg viewBox="0 0 24 24"><path d="M12 4a9 9 0 1 0 .01 0zm1 9.4V7h-2v7.2l4.6 2.8 1-1.7z"/></svg></span><strong id="total">10:00</strong></div>
+    <div class="pill"><span class="ic" style="background:#e8a316"><svg viewBox="0 0 24 24"><path d="M12 5V2L8 6l4 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></span><strong id="reps">0</strong></div>
+    <div class="pill" title="أيام متتالية"><span class="ic fl"><svg viewBox="0 0 24 24"><path d="M13.5 1s.7 2.6.7 4.7c0 2-1.3 3.6-3.3 3.6S7.5 7.7 7.5 5.7V5.4C5.6 7.7 4.5 10.6 4.5 13.8a7.5 7.5 0 0 0 15 0c0-5.1-2.4-9.6-6-12.8zM12 20.3c-2.2 0-4-1.7-4-3.9 0-2 1.3-3.5 3.3-3.9 2-.4 4.1-1.4 5.1-3.1.4 1.4.6 2.8.6 4.3 0 3.6-2.2 6.6-5 6.6z"/></svg></span><strong id="streak">0</strong></div>
+  </div>
+  <button class="gear" id="snd" aria-pressed="true" aria-label="الصوت"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
+</div>
+
+<main class="wrap app">
+  <div class="stage">
+    <svg viewBox="50 34 300 256" aria-label="شخص يؤدي التمرين الحالي" role="img">
+      <rect class="floor" x="-400" y="280" width="1200" height="600"/>
+      <circle cx="200" cy="168" r="112" fill="#fff" opacity=".7"/>
+      <g id="props"></g>
+      <ellipse id="shadow" cx="200" cy="281" rx="40" ry="5" fill="#3e0f3c" opacity=".15"/>
+      <g id="fig"></g>
+    </svg>
+    <div class="cue" id="cue">ارفع ركبتيك</div>
+    <div class="overlay" id="ov"><div id="ovc"></div></div>
+    <div class="nextup" id="nx">التالي: <span id="nxn"></span><b id="nxs">5</b></div>
+  </div>
+
+  <div class="side">
+    <section class="info" aria-live="polite">
+      <div class="kick" id="kick">التمرين 1 من 6</div>
+      <h2 id="name">الإحماء وتنشيط الجسم</h2>
+      <div class="big" id="left">2:00</div>
+      <p class="sub" id="sub" hidden></p>
+      <p class="desc" id="desc"></p>
+      <p class="tempo" id="tempo"></p>
+      <div class="bar"><i id="exbar"></i></div>
+    </section>
+    <div class="segs" id="segs"></div>
+    <div class="list" id="list" aria-label="التمارين"></div>
+  </div>
+</main>
+
+<div class="wrap">
+  <details><summary>الإعدادات والنصائح</summary>
+    <label class="opt"><input type="checkbox" id="restOn"> راحة 10 ثوانٍ بين التمارين (مفيدة لكبار السن والمبتدئين)</label>
+    <p class="note" id="best"></p>
+    <ul>
+      <li>اشرب كوبًا من الماء قبل البدء.</li>
+      <li>الاستمرارية اليومية تعطي أفضل النتائج لمستويات السكر.</li>
+      <li>تمرّن بوتيرة مريحة وبدون إجهاد مفاجئ.</li>
+      <li>توقف فورًا إذا شعرت بدوار أو هبوط.</li>
+    </ul>
+    <p class="note">هذا الروتين لا يغني عن استشارة الطبيب. إن كنت تستخدم الأنسولين أو أدوية تخفض السكر، فقِس السكر قبل التمرين واحتفظ بمصدر سكر سريع قريبًا منك.</p>
+  </details>
+</div>
+
+<nav class="bar2" aria-label="التحكم">
+  <div class="wrap">
+    <button id="reset"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>إعادة</button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M14 5h2v14h-2zM13 12l-9 7V5z"/></svg>السابق</button>
+    <button id="play"><svg viewBox="0 0 24 24"><path id="pico" d="M8 5v14l11-7z"/></svg><span id="playt">ابدأ</span></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M8 5h2v14H8zM11 12l9-7v14z"/></svg>التالي</button>
+    <button id="tipsb"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>نصائح</button>
+  </div>
+</nav>
+
+<script>
+{
+const G=278,TL=62,TH=48,SH=46,UA=38,FA=34,HR=15,NK=6,TOTAL=600;
+const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
+const add=(p,a,l)=>[p[0]+l*Math.sin(rad(a)),p[1]+l*Math.cos(rad(a))];
+const ease=p=>(1-Math.cos(2*Math.PI*p))/2;
+const NS='http://www.w3.org/2000/svg';
+const mk=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);par.appendChild(e);return e};
+
+/* wall push-up geometry: feet fixed, body leans as one line */
+const PX=110,PL0=18;
+const PS=[PX+151*Math.sin(rad(PL0)),G-7-151*Math.cos(rad(PL0))];
+const WX=PS[0]+Math.sqrt((0.95*(UA+FA))**2-36),WY=PS[1]+6;
+const CX=165,CT=[CX+36,G-118];
+
+const EX=[
+ {n:'الإحماء وتنشيط الجسم',sn:'الإحماء',m:'المشي في المكان وتدوير الكتفين',en:'Warm-up',from:0,dur:120,cyc:2,
+  d:'مشي خفيف في المكان مع حركة الذراعين وتدوير الكتفين لتجهيز المفاصل.',
+  t:'ارفع ركبتيك بالتناوب بإيقاع مريح، وكل 16 ثانية بدّل إلى تدوير الذراعين.',
+  cue:(p,a)=>Math.floor(a/16)%2?'دوّر ذراعيك للأمام':'ارفع ركبتيك وحرّك ذراعيك',
+  pose:(p,a)=>{const s=Math.sin(2*Math.PI*p),u=Math.max(0,s),v=Math.max(0,-s),c=Math.floor(a/16)%2;
+   return{lean:3,ax:200,legs:[[55*u,85*u],[55*v,85*v]],
+    arms:c?[{sh:360*p,el:20},{sh:360*p+12,el:20}]:[{sh:-35*s,el:25},{sh:35*s,el:25}]}}},
+ {n:'السكوات / الجلوس والوقوف',sn:'السكوات',m:'القرفصاء بالاستعانة بكرسي',en:'Chair Squats',from:120,dur:120,cyc:4,
+  d:'الجلوس والوقوف من الكرسي لتشغيل عضلات الفخذ الكبيرة الأكثر استهلاكًا للسكر.',
+  t:'ثانيتان للنزول وثانيتان للصعود، والظهر مستقيم والقدمان ثابتتان.',
+  cue:p=>p<.5?'انزل ببطء نحو الكرسي':'ادفع بكعبيك واصعد',
+  pose:p=>{const d=ease(p);return{lean:36*d,ax:235,legs:[[88*d,95*d],[88*d,95*d]],arms:[{sh:5+80*d,el:4},{sh:8+80*d,el:4}]}},
+  prop:g=>{const h=solve(EX[1].pose(.5)).hip;chair(g,h[0]-36,h[0]+14,G-46,G-120)}},
+ {n:'الضغط على الحائط',sn:'ضغط الحائط',m:'تمرين الضغط على الحائط',en:'Wall Push-ups',from:240,dur:120,cyc:3,
+  d:'ضع يديك على الحائط واقترب بصدرك ثم ادفع للخلف لتنشيط عضلات الصدر والذراعين.',
+  t:'حافظ على جسمك خطًا مستقيمًا من الرأس إلى الكعبين.',
+  cue:p=>p<.5?'اقترب بصدرك من الحائط':'ادفع للخلف',
+  pose:p=>{const L=PL0+13*ease(p);return{lean:L,ax:PX,legs:[[-L,0],[-L,0]],arms:[{t:[WX,WY-5],s:-1},{t:[WX,WY],s:-1}]}},
+  prop:g=>{mk('rect',{class:'wall',x:WX+7,y:24,width:400-WX,height:G-22},g);mk('rect',{class:'wood',x:WX+7,y:G-8,width:400-WX,height:10,opacity:.5},g)}},
+ {n:'رفع الكعبين',sn:'رفع الكعبين',m:'رفع الكعبين / السمانة',en:'Calf Raises',from:360,dur:120,cyc:2.5,
+  d:'الارتفاع على أطراف الأصابع ثم الهبوط ببطء لتنشيط عضلة الساق وسحب الجلوكوز.',
+  t:'استند بيديك إلى ظهر كرسي للتوازن، وانزل أبطأ مما صعدت.',
+  cue:p=>p<.5?'ارتفع على أطراف أصابعك':'انزل ببطء',
+  pose:p=>({lean:2,ax:CX,lift:16*ease(p),legs:[[0,0],[0,0]],arms:[{t:[CT[0]-3,CT[1]+2],s:-1},{t:CT,s:-1}]}),
+  prop:g=>chair(g,CT[0]+6,CT[0]+52,G-50,CT[1]+2)},
+ {n:'الخطوة الجانبية ورفع الذراعين',sn:'الخطوة الجانبية',m:'الخطوة الجانبية (بدون قفز)',en:'Step Jacks',from:480,dur:60,cyc:2,
+  d:'خطوات جانبية بالتبادل مع رفع الذراعين لتنشيط القلب بدون قفز.',
+  t:'خطوة إلى جانب ثم إلى الجانب الآخر، وارفع ذراعيك مع كل خطوة.',
+  cue:p=>p<.5?'خطوة جانبية وارفع ذراعيك':'والجانب الآخر',
+  pose:p=>{const s=Math.sin(2*Math.PI*p),e1=Math.max(0,s),e0=Math.max(0,-s),e=e0+e1;
+   return{front:1,anchor:'hip',ax:200+22*(e1-e0),lean:0,legs:[[-(4+15*e),0],[4+15*e,0]],arms:[{sh:-(14+124*e),el:-6*e},{sh:14+124*e,el:6*e}]}}},
+ {n:'التبريد والإطالة',sn:'التبريد',m:'إطالة خفيفة وتنفس عميق',en:'Cool Down',from:540,dur:60,cyc:8,
+  d:'إطالة خفيفة للجانبين والظهر مع شهيق من الأنف وزفير بطيء لتهدئة الجسم.',
+  t:'تحرك ببطء شديد: شهيق 4 ثوانٍ ثم زفير 4 ثوانٍ.',
+  cue:p=>(p<.25||p>=.75)?'شهيق عميق من الأنف':'زفير بطيء من الفم',
+  pose:p=>{const l=16*Math.sin(2*Math.PI*p);return{front:1,anchor:'hip',ax:200,lean:l,legs:[[-5,0],[5,0]],
+   arms:[{sh:-165-l*1.5,el:-35},{sh:165-l*1.5,el:35}]}}}
+];
+
+function chair(g,x1,x2,sy,top){
+ mk('rect',{class:'wood',x:x1-4,y:top,width:7,height:G+2-top,rx:3},g);
+ mk('rect',{class:'wood',x:x2-4,y:sy,width:7,height:G+2-sy,rx:3},g);
+ mk('rect',{class:'wood',x:x1-4,y:top,width:7,height:30,rx:3},g);
+ mk('rect',{class:'cush',x:x1-6,y:sy-4,width:x2-x1+12,height:10,rx:4},g);
+}
+
+function ik(S,t,s){
+ const dx=t[0]-S[0],dy=t[1]-S[1];let d=Math.hypot(dx,dy);
+ d=Math.min(Math.max(d,Math.abs(UA-FA)+1),UA+FA-.5);
+ const th=deg(Math.atan2(dx,dy)),al=deg(Math.acos((UA*UA+d*d-FA*FA)/(2*UA*d)));
+ const e=add(S,th+s*al,UA);
+ return[e,add(e,deg(Math.atan2(t[0]-e[0],t[1]-e[1])),FA)];
+}
+
+function solve(P){
+ const f=!!P.front,hw=f?9:0,sw=f?19:0,lift=P.lift||0;
+ const lg=P.legs.map(([h,k],i)=>{const o=[(i?1:-1)*hw,0],kn=add(o,h,TH),an=add(kn,h-k,SH);return{o,kn,an,a:h-k}});
+ const lo=lg[0].an[1]>=lg[1].an[1]?lg[0]:lg[1];
+ const dy=G-7-lift-lo.an[1],dx=P.anchor==='hip'?P.ax:P.ax-lo.an[0];
+ const W=q=>[q[0]+dx,q[1]+dy];
+ const legs=lg.map(l=>({o:W(l.o),kn:W(l.kn),an:W(l.an),a:l.a}));
+ const hip=W([0,0]),L=rad(P.lean),up=[Math.sin(L),-Math.cos(L)],pp=[Math.cos(L),Math.sin(L)];
+ const at=d=>[hip[0]+up[0]*d,hip[1]+up[1]*d];
+ const sb=at(TL-5),head=at(TL+NK+HR);
+ const arms=P.arms.map((a,i)=>{const S=[sb[0]+(i?1:-1)*sw*pp[0],sb[1]+(i?1:-1)*sw*pp[1]];
+  if(a.t){const[e,h]=ik(S,a.t,a.s);return{S,e,h}}
+  const e=add(S,a.sh,UA);return{S,e,h:add(e,a.sh+a.el,FA)}});
+ return{f,lift,legs,hip,top:at(TL-6),neck:at(TL),head,arms,lean:P.lean,lo:at(6)};
+}
+
+/* build figure */
+const fig=document.getElementById('fig');
+const ln=(c,w)=>mk('line',{class:c,'stroke-width':w},fig);
+const parts={};
+const leg=i=>{const b=i?'':' b';return{t:ln('pn'+b,15),s:ln('pn'+b,13),f:ln('ft'+b,9)}};
+const arm=i=>{const b=i?'':' b';return{u:ln('sh'+b,13),f:ln('sk'+b,11),h:mk('circle',{class:'hand'+b,r:6.5},fig)}};
+parts.l0=leg(0);parts.a0=arm(0);parts.l1=leg(1);
+parts.pel=ln('pn',18);parts.neck=ln('sk',10);parts.tor=ln('sh',26);
+parts.hg=mk('g',{},fig);
+mk('circle',{r:HR,fill:'#f0bf98'},parts.hg);
+parts.hair=mk('path',{fill:'#3b2a22'},parts.hg);
+parts.eyes=mk('g',{fill:'#3b2a22'},parts.hg);
+parts.a1=arm(1);
+const setL=(e,a,b)=>{e.setAttribute('x1',a[0].toFixed(1));e.setAttribute('y1',a[1].toFixed(1));e.setAttribute('x2',b[0].toFixed(1));e.setAttribute('y2',b[1].toFixed(1))};
+let view=null;
+function setView(f){
+ if(view===f)return;view=f;fig.classList.toggle('front',f);
+ parts.tor.setAttribute('stroke-width',f?34:24);
+ parts.hair.setAttribute('d',f?'M-15,0 A15,15 0 0 1 15,0 Q8,-9 0,-8 Q-8,-9 -15,0Z':'M-15,3 A15,15 0 0 1 11,-10 Q2,-6 -5,-3 Q-9,4 -15,3Z');
+ parts.eyes.innerHTML=f?'<circle cx="-5" cy="1" r="1.8"/><circle cx="5" cy="1" r="1.8"/>':'<circle cx="8" cy="0" r="1.8"/>';
+}
+const shadow=document.getElementById('shadow');
+function draw(P){
+ const s=solve(P);setView(s.f);
+ [parts.l0,parts.l1].forEach((L,i)=>{const g=s.legs[i];setL(L.t,g.o,g.kn);setL(L.s,g.kn,g.an);
+  const planted=g.an[1]>=G-8-s.lift;let a,b;
+  if(s.f){a=[g.an[0],g.an[1]+4];b=[g.an[0]+(i?8:-8),g.an[1]+5]}
+  else if(planted){a=[g.an[0]-4,g.an[1]+4];b=[g.an[0]+15,G-3]}
+  else{a=add(g.an,g.a-90,4);b=add(g.an,g.a+90,15)}
+  setL(L.f,a,b)});
+ setL(parts.pel,s.legs[0].o,s.legs[1].o);
+ setL(parts.neck,s.top,s.head);setL(parts.tor,s.lo,s.top);
+ parts.hg.setAttribute('transform',`translate(${s.head[0].toFixed(1)} ${s.head[1].toFixed(1)}) rotate(${(s.lean).toFixed(1)})`);
+ [parts.a0,parts.a1].forEach((A,i)=>{const r=s.arms[i];setL(A.u,r.S,r.e);setL(A.f,r.e,r.h);A.h.setAttribute('cx',r.h[0].toFixed(1));A.h.setAttribute('cy',r.h[1].toFixed(1))});
+ shadow.setAttribute('cx',s.hip[0].toFixed(1));
+}
+
+/* UI */
+const $=id=>document.getElementById(id);
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const COL=[['#ffb238','#f08a1c','#a3530b'],['#9b6cf0','#6f43d1','#3f2289'],['#4cb8f0','#2385d1','#145a91'],['#ff6f9a','#e0406f','#972043'],['#3fd1b6','#1fa38a','#0f6b5a'],['#8fdc4c','#55b324','#327414']];
+$('list').innerHTML=EX.map((e,i)=>`<button data-i="${i}" style="--c1:${COL[i][0]};--c2:${COL[i][1]};--c3:${COL[i][2]}" aria-label="${e.n}" title="${e.n} · الدقيقة ${e.from/60}–${(e.from+e.dur)/60}"><span class="n">${i+1}</span><span class="t">${e.sn}</span><span class="m">${e.dur/60} د</span></button>`).join('');
+$('segs').innerHTML=EX.map(e=>`<div style="flex:${e.dur}"><i></i></div>`).join('');
+const segs=[...$('segs').querySelectorAll('i')],btns=[...$('list').querySelectorAll('button')];
+
+let T=0,cur=-1,a=0,reps=0,lastCyc=0,running=false,count=0,done=false,snd=true,actx=null;
+const idxOf=t=>{let i=0;EX.forEach((e,j)=>{if(t>=e.from)i=j});return i};
+
+function beep(f=880,d=.18){if(!snd)return;try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}}
+function say(t){if(!snd)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+
+function setEx(i,announce){
+ cur=i;a=0;reps=0;lastCyc=0;const e=EX[i];
+ $('kick').textContent=`التمرين ${i+1} من ${EX.length}`;
+ $('name').textContent=e.n;$('sub').textContent=e.m;$('desc').textContent=e.d;$('tempo').textContent=e.t;
+ const g=$('props');g.innerHTML='';if(e.prop)e.prop(g);
+ $('lvl').firstChild.textContent=i+1;
+ btns.forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('done',j<i&&T>0)});
+ if(announce){beep(660);say(`التمرين ${i+1}: ${e.n}`)}
+}
+function jump(i){i=Math.max(0,Math.min(EX.length-1,i));done=false;count=0;rest=0;restFor=-1;T=EX[i].from;setEx(i,running);ov(null)}
+function ov(html){$('ov').classList.toggle('on',!!html);if(html)$('ovc').innerHTML=html}
+function toggle(){
+ if(done){T=0;act=0;done=false;setEx(0)}
+ if(running||count>0){running=false;count=0;ov(null);return}
+ if(T===0){act=0;count=3.99;beep(520);say('استعد')}else{running=true;say(`التمرين ${cur+1}: ${EX[cur].n}`)}
+}
+$('play').onclick=toggle;
+$('prev').onclick=()=>jump(cur-(T-EX[cur].from>3?0:1));
+$('next').onclick=()=>jump(cur+1);
+$('reset').onclick=()=>{running=false;count=0;rest=0;restFor=-1;act=0;T=0;done=false;setEx(0);ov(null)};
+$('snd').onclick=()=>{snd=!snd;$('snd').setAttribute('aria-pressed',snd);if(!snd)try{speechSynthesis.cancel()}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let st={last:'',streak:0,best:0,stars:0,sessions:0};
+try{Object.assign(st,JSON.parse(localStorage.getItem('mw-stats')||'{}'))}catch(e){}
+try{$('restOn').checked=localStorage.getItem('mw-rest')==='1'}catch(e){}
+$('restOn').onchange=()=>{try{localStorage.setItem('mw-rest',$('restOn').checked?'1':'0')}catch(e){}};
+function showStats(){const live=st.last===today()||st.last===yest()?st.streak:0;$('streak').textContent=live;
+ $('best').textContent=st.sessions?`أكملت ${st.sessions} جلسة حتى الآن · مجموع النجوم ${st.stars} · أطول سلسلة ${st.best} يوم`:'أكمل أول جلسة لتبدأ سلسلة الأيام وتجمع النجوم.'}
+function finish(){const n=act>=570?3:act>=400?2:1;
+ if(st.last!==today()){st.streak=st.last===yest()?st.streak+1:1;st.last=today()}
+ st.best=Math.max(st.best,st.streak);st.stars+=n;st.sessions++;
+ try{localStorage.setItem('mw-stats',JSON.stringify(st))}catch(e){}
+ showStats();
+ const star=on=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="${on?'#ffc93c':'#ffffff33'}" stroke="#a2660a" stroke-width="1"/></svg>`;
+ ov(`<h2>أحسنت!</h2><div class="stars">${[0,1,2].map(k=>star(k<n)).join('')}</div><p>أنهيت 10 دقائق من الحركة</p><p>سلسلة الأيام: <b style="font-size:28px">${st.streak}</b></p>`);
+}
+showStats();
+$('tipsb').onclick=()=>{const d=document.querySelector('details');d.open=true;d.scrollIntoView({behavior:'smooth'})};
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)jump(+b.dataset.i)};
+addEventListener('keydown',e=>{if(e.target.closest('button'))return;if(e.code==='Space'){e.preventDefault();toggle()}else if(e.key==='ArrowLeft')jump(cur+1);else if(e.key==='ArrowRight')jump(cur-1)});
+
+const txt=(id,v)=>{const el=$(id);if(el.textContent!==v)el.textContent=v};
+let last=performance.now(),lastCount=4,act=0,rest=0,restFor=-1,lastNx=-1;
+function frame(now){
+ const dt=Math.min(.1,(now-last)/1000);last=now;
+ if(count>0){count-=dt;const c=Math.ceil(count);if(c!==lastCount&&c>0){lastCount=c;beep(520,.12)}ov(`<b>${Math.max(1,c)}</b><h2>استعد</h2>`);
+  if(count<=0){count=0;lastCount=4;running=true;ov(null);beep(880,.3);say(`التمرين 1: ${EX[0].n}`)}}
+ else if(running&&rest>0){rest-=dt;const nx=EX[cur+1];ov(`<h2>راحة</h2><b>${Math.max(1,Math.ceil(rest))}</b><p>التالي: ${nx.n}</p>`);if(rest<=0){rest=0;ov(null);T+=.01}}
+ else if(running){const end=EX[cur].from+EX[cur].dur;
+  if(T+dt>=end&&cur<EX.length-1&&$('restOn').checked&&restFor!==cur){T=end-.001;restFor=cur;rest=10;beep(520,.2);say('راحة عشر ثوانٍ')}
+  else{T+=dt;act+=dt;if(T>=TOTAL){T=TOTAL;running=false;done=true;beep(990,.5);say('أحسنت! أنهيت تمارين الصباح');finish()}}}
+ const i=idxOf(T);if(i!==cur)setEx(i,running);
+ const e=EX[cur];a+=dt;
+ const cy=Math.floor(a/e.cyc);if(cy!==lastCyc){if(running)reps++;lastCyc=cy}
+ const p=(a%e.cyc)/e.cyc;draw(e.pose(p,a));
+ txt('cue',e.cue(p,a));
+ txt('left',fmt(e.from+e.dur-T));txt('total',fmt(TOTAL-T));txt('reps',String(reps));
+ $('exbar').style.width=((T-e.from)/e.dur*100)+'%';
+ segs.forEach((s,j)=>s.style.width=Math.min(100,Math.max(0,(T-EX[j].from)/EX[j].dur*100))+'%');
+ const go=running||count>0;txt('playt',done?'من جديد':go?'إيقاف':T>EX[cur].from+.5?'استئناف':'ابدأ');$('pico').setAttribute('d',go?'M7 5h4v14H7zm6 0h4v14h-4z':'M8 5v14l11-7z');
+ document.body.classList.toggle('go',(running||count>0)&&!done);
+ const tl=EX[cur].from+EX[cur].dur-T,showNx=running&&!rest&&cur<EX.length-1&&tl<=5;
+ $('nx').classList.toggle('on',showNx);
+ if(showNx){txt('nxn',EX[cur+1].n);const c=Math.ceil(tl);txt('nxs',String(c));if(c!==lastNx){lastNx=c;beep(440,.08)}}else lastNx=-1;
+ requestAnimationFrame(frame);
+}
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({T,snd}));
+const start=d=>{T=+d?.T||0;snd=d?.snd!==false;$('snd').setAttribute('aria-pressed',snd);setEx(idxOf(T));requestAnimationFrame(frame)};
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>

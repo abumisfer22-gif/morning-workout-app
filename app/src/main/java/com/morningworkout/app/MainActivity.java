@@ -15,7 +15,7 @@ public class MainActivity extends Activity {
         // Keep the screen on while the workout is open.
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         web = new WebView(this);
-        web.setBackgroundColor(0xFF6B1F63);
+        web.setBackgroundColor(0xFF21174C);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
